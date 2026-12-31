@@ -1194,12 +1194,11 @@ const characterImages={
  gato:'imagenes/Gemini_Generated_Image_77d5b474bb0b634e.png',
  alicia:'imagenes/Gemini_Generated_Image_77d5b474bb0b634e (1).png',
  oruga:'imagenes/Gemini_Generated_Image_05dcced524dbefd3.png',
- liron:'imagenes/Gemini_Generated_Image_05dcced524dbefd3 (1).png'
 };
 document.querySelectorAll('[data-personaje]').forEach(container=>{
  const key=container.dataset.personaje;
  const src=characterImages[key];
- if(!src)return;
+ if(!src){container.remove();return;}
  container.replaceChildren();
  const image=document.createElement('img');
  image.src=src;
